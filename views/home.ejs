@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee List</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg" style="background-color: rgb(186, 195, 21);">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">EMPLOYEE PAGE</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav">
+        <% nav.forEach(item => { %>
+          <li class="nav-item">
+            <a class="nav-link active" href="<%= item.link %>"><%= item.name %></a>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="row row-cols-1 row-cols-md-3 g-4 m-3">
+  <% for (let i = 0; i < data.length; i++) { %>
+    <div class="col">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Name: <%= data[i].EmployeeName %></h5>
+          <p>Designation: <%= data[i].EmployeeDesignation %></p>
+          <p>Location: <%= data[i].EmployeeLocation %></p>
+          <p>Salary: ₹<%= data[i].salary %></p>
+
+          <a href="/basic/edit/<%= data[i]._id %>" class="btn btn-primary" style="background-color: green;">Update</a>
+
+          <form method="POST" action="/basic/delete/<%= data[i]._id %>?_method=DELETE" style="display:inline;">
+            <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this employee?')">Delete</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  <% } %>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+
